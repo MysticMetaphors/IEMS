@@ -63,7 +63,7 @@ export default function KPI({
             </View>
           ) : (
             <Text className="text-white font-inter-semibold text-[32px]">
-              {completedThisMonth}.6k
+              {completedThisMonth}
             </Text>
           )}
         </View>
@@ -122,12 +122,12 @@ export default function KPI({
       <View className="flex-row gap-[10px]">
         <View className="rounded-[12px] px-[27px] py-[20px] bg-primary flex-1">
           <Text className="leading-[20px] font-inter-semibold text-[12px] text-white">Total Classes</Text>
-          <Text className="leading-[30px] font-inter-bold text-[24px] text-white">3.{totalClasses}1k</Text>
+          <Text className="leading-[30px] font-inter-bold text-[24px] text-white">{totalClasses}</Text>
         </View>
 
         <View className="rounded-[12px] px-[27px] py-[20px] flex-1 bg-secondary">
           <Text className="leading-[20px] font-inter-semibold text-[12px] text-white">No. of Students</Text>
-          <Text className="leading-[30px] font-inter-bold text-[24px] text-white">23{totalStudents}</Text>
+          <Text className="leading-[30px] font-inter-bold text-[24px] text-white">{totalStudents}</Text>
         </View>
       </View>
 
