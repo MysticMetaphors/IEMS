@@ -190,7 +190,7 @@ function Sidebar({ visible, onClose }: SidebarProps) {
             />
 
             <View className="ml-3">
-              <Text className="font-inter text-[13px] font-semibold text-foreground">
+              <Text className="font-inter text-[13px] font-bold text-foreground">
                 {state?.user?.name}
               </Text>
 
@@ -238,6 +238,18 @@ function Sidebar({ visible, onClose }: SidebarProps) {
 
           {/* Fixed bottom actions */}
           <View className="w-full gap-[10px]">
+            {/* <Pressable className="flex w-full flex-row items-center gap-[4px] rounded-[12px] border border-border bg-card p-[17px]">
+              <Settings
+                height={19}
+                width={19}
+                style={{ color: "#8E8E8E" }}
+              />
+
+              <Text className="font-inter-semibold text-[12px] text-muted">
+                Settings
+              </Text>
+            </Pressable> */}
+
             <Pressable className="flex w-full flex-row items-center gap-[4px] rounded-[12px] border border-border bg-card p-[17px]">
               <Information
                 height={19}
