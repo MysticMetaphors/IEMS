@@ -17,6 +17,7 @@ Built with [Expo](https://expo.dev) (SDK 55), React Native 0.83, Expo Router, Na
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
 - [Building with EAS](#building-with-eas)
+- [Website](#website)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -141,6 +142,7 @@ IEMS/
 │   └── app/             # Expo Router routes: each file is a screen
 ├── assets/              # Images, icons, splash assets
 ├── scripts/             # Helper scripts
+├── website/             # Landing page (Astro), with its own package.json
 ├── app.json             # Expo app configuration and plugins
 ├── eas.json             # EAS Build profiles
 ├── babel.config.js      # Babel configuration
@@ -173,6 +175,21 @@ eas build --profile production --platform android
 ```
 
 The Android application ID is `com.iems`.
+
+---
+
+## Website
+
+The landing page lives in `website/`. It is a static [Astro](https://astro.build) site with its own dependencies, separate from the app.
+
+```bash
+cd website
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # output in website/dist
+```
+
+Its colors, icons and screens are copies of the app's, so update them when the app's design changes. Vercel builds it with `website` as the root directory and deploys `master` to production.
 
 ---
 

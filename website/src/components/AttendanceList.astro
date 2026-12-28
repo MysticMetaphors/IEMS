@@ -1,0 +1,198 @@
+---
+// The attendance list of a session, rebuilt from src/components/ui/attendance-drawer.tsx.
+const students = [
+  ["Carlos Mendoza", "present"],
+  ["Min-jun Kim", "late"],
+  ["Isabella Reyes", ""],
+  ["Takeshi Mori", ""],
+  ["Priya Sharma", ""],
+];
+
+const options = [
+  ["present", "Present"],
+  ["absent", "Absent"],
+  ["late", "Late"],
+  ["excused", "Excused"],
+];
+---
+
+<div class="session">
+  <p class="name">Business English</p>
+  <p class="when">October 12, 2026 • 10:00 AM–12:00 PM</p>
+
+  <div class="head">
+    <p aria-live="polite">
+      <b>Students</b> <span>(<span data-count>2</span>/{students.length} marked)</span>
+    </p>
+    <button type="button" data-all>Mark all present</button>
+  </div>
+
+  <ul>
+    {
+      students.map(([name, status]) => (
+        <li>
+          <b>{name}</b>
+          <span class="pick" data-status={status}>
+            <select aria-label={`Attendance for ${name}`} autocomplete="off">
+              <option value="" disabled selected={!status}>
+                Not marked
+              </option>
+              {options.map(([value, label]) => (
+                <option value={value} selected={value === status}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  for (const session of document.querySelectorAll<HTMLElement>(".session")) {
+    const selects = [...session.querySelectorAll("select")];
+    const count = session.querySelector("[data-count]")!;
+    const markAll = session.querySelector<HTMLButtonElement>("[data-all]")!;
+
+    const update = () => {
+      for (const select of selects) {
+        select.parentElement!.dataset.status = select.value;
+      }
+      const marked = selects.filter((select) => select.value).length;
+      count.textContent = String(marked);
+      markAll.disabled = marked === selects.length;
+    };
+
+    session.addEventListener("change", update);
+    markAll.addEventListener("click", () => {
+      // Like the app, this only fills in students who are not marked yet.
+      for (const select of selects) {
+        if (!select.value) select.value = "present";
+      }
+      update();
+    });
+  }
+</script>
+
+<style>
+  .session {
+    color: #000;
+    font-size: 15px;
+  }
+
+  .name {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .when,
+  .head span {
+    color: var(--muted);
+  }
+
+  .when {
+    font-size: 14px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .head button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .head button:disabled {
+    color: var(--muted);
+    text-decoration: none;
+    cursor: default;
+  }
+
+  ul {
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px 10px 18px;
+  }
+
+  li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  li b {
+    font-weight: 600;
+  }
+
+  .pick {
+    --dot: #a9a9a9;
+    position: relative;
+  }
+
+  .pick::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dot);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .pick[data-status="present"] {
+    --dot: #16a34a;
+  }
+
+  .pick[data-status="absent"] {
+    --dot: #dc2626;
+  }
+
+  .pick[data-status="late"] {
+    --dot: #f59e0b;
+  }
+
+  .pick[data-status="excused"] {
+    --dot: #3b82f6;
+  }
+
+  select {
+    width: 132px;
+    min-height: 44px;
+    padding: 0 10px 0 30px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: #000;
+    font: 600 13px var(--sans);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  select:hover {
+    border-color: #a9a9a9;
+  }
+</style>
