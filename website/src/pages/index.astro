@@ -1,0 +1,358 @@
+---
+import { Image } from "astro:assets";
+import Concave from "../assets/icons/concave.svg";
+import sunset from "../assets/sunset.jpg";
+import AttendanceList from "../components/AttendanceList.astro";
+import OverviewPhone from "../components/OverviewPhone.astro";
+import Timetable from "../components/Timetable.astro";
+import Base from "../layouts/Base.astro";
+
+const repo = "https://github.com/MysticMetaphors/IEMS";
+---
+
+<Base
+  title="IEMS: the offline class planner for independent teachers"
+  description="IEMS keeps an independent teacher's schedule, students and attendance in one mobile app that works without an internet connection."
+>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="IEMS home">
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      IEMS
+    </a>
+    <nav aria-label="Main">
+      <a href="#schedule">Schedule</a>
+      <a href="#attendance">Attendance</a>
+      <a href="#offline">Offline</a>
+    </nav>
+    <a class="button small" href={repo}>View on GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <h1>The offline class planner for independent teachers</h1>
+        <p class="lede">
+          IEMS keeps your schedule, your students and their attendance in one app on your phone. It
+          works without an internet connection.
+        </p>
+        <div class="actions">
+          <a class="button" href={repo}>View on GitHub</a>
+          <a class="text-link" href="#schedule">See the timetable</a>
+        </div>
+        <p class="status">In development. Not in the app stores yet.</p>
+      </div>
+      <div class="stage">
+        <Image
+          class="painting"
+          src={sunset}
+          alt=""
+          widths={[480, 800, 1200, 1424]}
+          sizes="(max-width: 900px) 100vw, 580px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <OverviewPhone />
+      </div>
+    </section>
+
+    <section class="section wrap" id="schedule">
+      <div class="heading">
+        <h2>Your teaching week on one timetable</h2>
+        <p class="lede">
+          Every class gets its own color. Tap an empty hour to schedule a lesson there. Lessons that
+          overlap sit side by side, so a double booking is easy to spot.
+        </p>
+      </div>
+      <Timetable />
+    </section>
+
+    <section class="section wrap split" id="attendance">
+      <div class="heading">
+        <h2>Attendance for every student</h2>
+        <p class="lede">
+          Open a lesson and mark each student present, absent, late or excused. If you finish a
+          lesson and forget someone, it stays under Class Issues on your overview until you fix it.
+        </p>
+      </div>
+      <div class="panel">
+        <AttendanceList />
+      </div>
+    </section>
+
+    <section class="section wrap" id="offline">
+      <div class="offline">
+        <h2>Your records stay on your phone</h2>
+        <div class="facts">
+          <p>
+            <b>No server.</b> Your account, classes and student list are saved on the device you
+            teach with.
+          </p>
+          <p>
+            <b>Your own backup.</b> Export students, classes, schedule and attendance to a file, and
+            keep it where you choose.
+          </p>
+        </div>
+        <div class="corner">
+          <Concave class="flare left" width={41} height={28} />
+          <Concave class="flare top" width={41} height={28} />
+          <span>Internet needed</span>
+          <b>None</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap closing">
+      <h2>IEMS is still in development</h2>
+      <p class="lede">
+        There is no store download yet. The source code is on GitHub, with the steps to build the app
+        on your own phone.
+      </p>
+      <a class="button" href={repo}>View on GitHub</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>IEMS</p>
+    <a class="text-link" href={`${repo}/issues`}>Report a problem</a>
+  </footer>
+</Base>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 18px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 32px;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-top: 12px;
+  }
+
+  .intro {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+
+  .intro .lede {
+    font-size: 19px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 26px;
+  }
+
+  .status {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: clamp(560px, calc(100svh - 122px), 780px);
+    padding: 36px 24px;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .painting {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stage :global(.phone) {
+    position: relative;
+  }
+
+  .heading {
+    display: grid;
+    gap: 20px;
+  }
+
+  #schedule .heading {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 20px clamp(32px, 5vw, 72px);
+    align-items: end;
+    margin-bottom: 48px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 40px clamp(32px, 7vw, 104px);
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .panel {
+    padding: clamp(18px, 3vw, 36px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--card);
+  }
+
+  #offline {
+    padding-top: 0;
+  }
+
+  .offline {
+    position: relative;
+    padding: clamp(28px, 5vw, 64px);
+    padding-bottom: clamp(150px, 15vw, 190px);
+    overflow: hidden;
+    border-radius: 24px;
+    /* The app's primary, darkened so body-size white text passes contrast. */
+    background: #8a6038;
+    color: #fff;
+  }
+
+  .offline h2 {
+    max-width: 12ch;
+    color: #fff;
+    font-size: clamp(44px, 6.4vw, 84px);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 34ch));
+    gap: 20px 48px;
+    margin-top: 36px;
+  }
+
+  .facts b {
+    display: block;
+  }
+
+  .corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    padding: 24px clamp(28px, 5vw, 64px) 24px 48px;
+    border-top-left-radius: 28px;
+    background: var(--secondary);
+    font-size: 15px;
+    text-align: right;
+  }
+
+  .corner b {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .flare {
+    position: absolute;
+    color: var(--secondary);
+  }
+
+  .flare.left {
+    left: -39.8px;
+    bottom: -0.7px;
+  }
+
+  .flare.top {
+    top: -27px;
+    right: -0.7px;
+  }
+
+  .closing {
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 22px 30px;
+    font-size: 15px;
+  }
+
+  footer p {
+    color: #000;
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    nav {
+      display: none;
+    }
+
+    .hero,
+    .split,
+    #schedule .heading {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero {
+      gap: 44px;
+      padding-top: 28px;
+    }
+
+    .stage {
+      height: 740px;
+    }
+
+    #schedule .heading {
+      margin-bottom: 32px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stage {
+      height: 680px;
+      padding: 24px 18px;
+    }
+
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

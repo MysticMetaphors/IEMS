@@ -1,0 +1,250 @@
+---
+// The app's Scheduling calendar, rebuilt from src/components/ui/schedule-view/weekly-schedule.tsx.
+const FIRST_HOUR = 8;
+const LAST_HOUR = 18;
+const hours = Array.from({ length: LAST_HOUR - FIRST_HOUR }, (_, i) => FIRST_HOUR + i);
+
+const colors = {
+  tan: ["#6b4a26", "#96683a"],
+  blue: ["#1f4e79", "#2b6ca8"],
+  green: ["#1e5b3a", "#2a7d50"],
+  plum: ["#5b2a55", "#8d4585"],
+  red: ["#7a2e1f", "#b04a32"],
+} as const;
+
+type Session = [name: string, start: number, end: number, color: keyof typeof colors];
+
+const days: { label: string; sessions: Session[] }[] = [
+  {
+    label: "Oct 12 (Mon)",
+    sessions: [
+      ["IELTS Speaking Prep", 8, 9, "blue"],
+      ["Business English", 10, 12, "tan"],
+      ["Kids English Fun", 14, 15, "red"],
+    ],
+  },
+  {
+    label: "Oct 13 (Tue)",
+    sessions: [
+      ["Grammar Essentials", 9, 10.5, "green"],
+      ["TOEFL Preparation", 13, 15, "plum"],
+    ],
+  },
+  {
+    label: "Oct 14 (Wed)",
+    sessions: [
+      ["IELTS Speaking Prep", 8, 9, "blue"],
+      ["Business English", 10, 12, "tan"],
+      ["Listening Lab", 16, 17, "green"],
+    ],
+  },
+  {
+    label: "Oct 15 (Thu)",
+    sessions: [
+      ["Grammar Essentials", 9, 10.5, "green"],
+      ["Kids English Fun", 14, 15, "red"],
+    ],
+  },
+  {
+    label: "Oct 16 (Fri)",
+    sessions: [
+      ["Pronunciation Clinic", 11, 12, "plum"],
+      ["Business English", 15, 17, "tan"],
+    ],
+  },
+  { label: "Oct 17 (Sat)", sessions: [["Kids English Fun", 9, 11, "red"]] },
+  { label: "Oct 18 (Sun)", sessions: [] },
+];
+
+const hourLabel = (hour: number) => `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`;
+
+const time = (value: number) => {
+  const hour = Math.floor(value);
+  const minutes = value % 1 ? "30" : "00";
+  return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
+};
+---
+
+<div class="timetable" data-view="week">
+  <div class="bar">
+    <p><b>Schedule Calendar</b></p>
+    <div class="switch" role="group" aria-label="Calendar view">
+      <button type="button" data-set="day" aria-pressed="false">Day</button>
+      <button type="button" data-set="week" aria-pressed="true">Week</button>
+    </div>
+  </div>
+
+  <div class="scroller" role="region" aria-label="Example timetable" tabindex="0">
+    <div class="grid" style={`--hours:${hours.length}`}>
+      <div class="times" aria-hidden="true">
+        {hours.slice(1).map((hour, i) => <span style={`--at:${i + 1}`}>{hourLabel(hour)}</span>)}
+      </div>
+      {
+        days.map(({ label, sessions }) => (
+          <div class="day">
+            <p class="date">{label}</p>
+            <ul>
+              {sessions.map(([name, start, end, color]) => (
+                <li
+                  style={`--at:${start - FIRST_HOUR};--for:${end - start};--dark:${colors[color][0]};--light:${colors[color][1]}`}
+                >
+                  <b>{name}</b>
+                  <span>
+                    {time(start)} - {time(end)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const timetable of document.querySelectorAll<HTMLElement>(".timetable")) {
+    const buttons = timetable.querySelectorAll<HTMLButtonElement>("[data-set]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        timetable.dataset.view = button.dataset.set;
+        for (const other of buttons) {
+          other.setAttribute("aria-pressed", String(other === button));
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .timetable {
+    --hour: 48px;
+    --head: 38px;
+    --times: 72px;
+    color: #000;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+
+  .switch {
+    display: flex;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  .switch button {
+    min-width: 84px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .switch button:hover {
+    color: #000;
+  }
+
+  .switch [aria-pressed="true"],
+  .switch [aria-pressed="true"]:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid #d4d4d4;
+    border-radius: 12px;
+    overscroll-behavior-x: contain;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: var(--times) repeat(7, minmax(136px, 1fr));
+    width: 100%;
+    min-width: max-content;
+  }
+
+  [data-view="day"] .grid {
+    grid-template-columns: var(--times) 1fr;
+    min-width: 0;
+  }
+
+  [data-view="day"] .day:nth-child(n + 3) {
+    display: none;
+  }
+
+  .times {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #f5f5f5;
+  }
+
+  .times span {
+    position: absolute;
+    top: calc(var(--head) + var(--at) * var(--hour));
+    width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    transform: translateY(-50%);
+  }
+
+  .day {
+    border-left: 1px solid var(--border);
+  }
+
+  .date {
+    display: grid;
+    place-items: center;
+    height: var(--head);
+    border-bottom: 1px solid var(--border);
+    background: #f5f5f5;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  ul {
+    position: relative;
+    height: calc(var(--hours) * var(--hour));
+    padding: 0;
+    background: repeating-linear-gradient(
+      #fff 0 calc(var(--hour) - 1px),
+      var(--border) calc(var(--hour) - 1px) var(--hour)
+    );
+    list-style: none;
+  }
+
+  li {
+    position: absolute;
+    inset: calc(var(--at) * var(--hour) + 1px) 2px auto;
+    height: calc(var(--for) * var(--hour) - 3px);
+    padding: 6px 6px 0 15px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--dark) 8px, var(--light) 8px);
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  li b,
+  li span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
